@@ -56,7 +56,7 @@
       ];
 
       perSystem =
-        { pkgs, ... }:
+        { config, pkgs, ... }:
         let
           inherit (pkgs) lib;
           workspace = uv2nix.lib.workspace.loadWorkspace { workspaceRoot = ./.; };
@@ -151,6 +151,8 @@
 
         in
         {
+          # Formatting, linting, and the dev shell share Ruff from uv.lock.
+          treefmt.programs.ruff-format.package = pythonSet.mkVirtualEnv "ruff" { ruff = [ ]; };
           treefmt.programs.zizmor.enable = true;
           treefmt.settings.formatter.tombi-lint = {
             command = "${pkgs.tombi}/bin/tombi";
@@ -164,6 +166,16 @@
           packages.default = env;
 
           checks = {
+            ruff-consistency = mkCheck devEnv "ruff-consistency-check" [ ] ''
+              ci_version=$(${config.treefmt.programs.ruff-format.package}/bin/ruff --version)
+              dev_version=$(ruff --version)
+              if [ "$ci_version" != "$dev_version" ]; then
+                printf 'Ruff version mismatch: CI=%s dev=%s\n' "$ci_version" "$dev_version" >&2
+                exit 1
+              fi
+              touch "$out"
+            '';
+
             lock = mkCheck devEnv "uv-lock-check" [ python ] ''
               uv lock --check
               touch "$out"
