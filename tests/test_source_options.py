@@ -1,5 +1,3 @@
-# Copyright 2026 Thomas Adamcik
-
 from pathlib import Path
 
 import pytest

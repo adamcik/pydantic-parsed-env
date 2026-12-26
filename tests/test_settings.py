@@ -1,5 +1,3 @@
-# Copyright 2025-2026 Thomas Adamcik
-
 from enum import Enum, StrEnum
 from pathlib import Path
 from typing import Annotated, Literal

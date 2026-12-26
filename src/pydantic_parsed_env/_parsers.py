@@ -1,5 +1,3 @@
-# Copyright 2026 Thomas Adamcik
-
 from collections.abc import Mapping
 from enum import Enum, IntEnum, StrEnum
 from types import UnionType

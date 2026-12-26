@@ -1,5 +1,3 @@
-# Copyright 2025-2026 Thomas Adamcik
-
 # src/pydantic_parsed_env/_api.py
 
 import inspect
