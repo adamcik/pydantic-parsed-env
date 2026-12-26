@@ -1,3 +1,5 @@
+# Copyright 2025-2026 Thomas Adamcik
+
 """Simplified Environment Variable Parsing for Pydantic Settings.
 
 This package provides utilities to parse structured data (lists, sets, tuples,

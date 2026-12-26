@@ -1,3 +1,5 @@
+# Copyright 2026 Thomas Adamcik
+
 import os
 from typing import Annotated
 

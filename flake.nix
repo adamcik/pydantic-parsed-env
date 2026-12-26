@@ -74,7 +74,10 @@
                 })
               ]
             );
-          pythonSet = mkPythonSet "dev";
+          # Resolve one compatibility lane even for runtime-only and development
+          # environments; a dev-only resolution leaves conflicting pins reachable.
+          # mkVirtualEnv below still controls which dependency groups are installed.
+          pythonSet = mkPythonSet "compat-latest";
 
           env = pythonSet.mkVirtualEnv "pydantic-parsed-env" workspace.deps.default;
           devEnv = pythonSet.mkVirtualEnv "pydantic-parsed-env-dev" {

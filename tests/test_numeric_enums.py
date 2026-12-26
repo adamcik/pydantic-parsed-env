@@ -1,3 +1,5 @@
+# Copyright 2026 Thomas Adamcik
+
 from enum import IntEnum
 from http import HTTPStatus
 from typing import Annotated

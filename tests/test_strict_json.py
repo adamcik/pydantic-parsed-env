@@ -1,3 +1,5 @@
+# Copyright 2026 Thomas Adamcik
+
 from typing import Annotated
 
 import pytest

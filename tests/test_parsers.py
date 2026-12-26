@@ -1,3 +1,5 @@
+# Copyright 2026 Thomas Adamcik
+
 from dataclasses import dataclass, field
 from enum import StrEnum
 from typing import Literal
