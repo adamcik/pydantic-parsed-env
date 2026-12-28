@@ -24,6 +24,9 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Verify uv lockfile cooldown
+        uses: adamcik/nix-tooling/actions/verify-uv-lock@df7cf5b38aa47c651dd2e7995b6094ba0424996f
+
       - name: Install Nix
         uses: adamcik/nix-tooling/actions/nix-setup@03474cbd37cedc82f533d69a65cdd23237b5798e
 

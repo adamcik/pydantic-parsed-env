@@ -50,6 +50,7 @@ compat-latest = [
 ]
 
 [tool.uv]
+exclude-newer = "1 week"
 conflicts = [[{ group = "compat-minimum" }, { group = "compat-latest" }]]
 
 [build-system]
